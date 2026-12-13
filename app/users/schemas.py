@@ -1,26 +1,27 @@
 from datetime import datetime
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
+# from alembic.environment import Optional
 
-from alembic.environment import Optional
-from pydantic import BaseModel, ConfigDict, Field
 
-
-class FormBase(BaseModel):
+class UserBase(BaseModel):
     name: str = Field(min_length=1, max_length=100)
-    role: str = Field(min_length=1, max_length=100)
-    company: str = Field(min_length=1, max_length=100)
-    mail: str = Field(min_length=1, max_length=100)
-    number: str = Field(min_length=10, max_length=10)
-    question_id: int
-    text: str = Field(min_length=1, max_length=100)
-    meeting_date: Optional[datetime] = None
+    email: str = Field(min_length=1, max_length=100)
+    # password: str = Field(min_length=1, max_length=100)
 
 
-
-class FormRequest(FormBase):
-    pass
+class UserCreate(UserBase):
+    password: str = Field(min_length=8)
     
 
-class FormResponse(FormBase):
+class UserResponse(UserBase):
     model_config = ConfigDict(from_attributes=True)
-    id_form: int
-    date_created: datetime
+    id_user: int
+    creation_date: datetime
+
+class UserUpdate(BaseModel):
+    email: EmailStr | None = Field(default=None, max_length=120)
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str

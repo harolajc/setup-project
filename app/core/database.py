@@ -1,34 +1,25 @@
-import os
-from dotenv import load_dotenv
-# from sqlalchemy import create_engine
-# from sqlalchemy import create_engine
-# from sqlalchemy.engine import URL
-# from sqlalchemy.orm import DeclarativeBase, sessionmaker
-
-load_dotenv()
-USER = os.getenv("SQLSERVER_USER")
-PASS = os.getenv("SQLSERVER_PASS")
-HOST = os.getenv("SQLSERVER_HOST")
-DB   = os.getenv("SQLSERVER_DB")
+from sqlalchemy import create_engine
+from sqlalchemy import create_engine
+from sqlalchemy.engine import URL
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from app.core.config import settings
 
 
-SQLALCHEMY_DATABASE_URL = URL.create(
-    "mssql+pyodbc",
-    username=USER,
-    password=PASS,
-    host=HOST,          # o "localhost\\SQLEXPRESS" si usas Express
-    database=DB,
-    query={
-        "driver": os.getenv("SQLSERVER_DRIVER"),
-        "TrustServerCertificate": "yes",
-    },
+url = URL.create(
+    "mysql+pymysql",
+    username=settings.mysql_user,
+    password=settings.mysql_password,
+    host=settings.mysql_host,
+    database=settings.mysql_database,
+    port=settings.mysql_port,
 )
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL)
+engine = create_engine(url)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
-class Base (DeclarativeBase):
+class Base(DeclarativeBase):
     pass
 def get_db():
     with SessionLocal() as db:
         yield db
+        

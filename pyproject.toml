@@ -8,7 +8,14 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
-    "fastapi[standart]>=0.165.0",
+    "alembic>=1.20.1",
+    "cryptography>=50.0.2",
+    "fastapi[standard]>=0.165.0",
+    "pwdlib[argon2]>=0.4.2",
+    "pydantic-settings>=2.16.3",
+    "pyjwt>=2.15.1",
+    "pymysql>=1.2.4",
+    "sqlalchemy>=2.1.9",
 ]
 
 [project.scripts]
@@ -17,3 +24,17 @@ setup-project = "setup_project:main"
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "respx>=0.23.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
