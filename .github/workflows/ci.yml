@@ -1,6 +1,6 @@
 version: 2.1
 jobs:
-  tests:
+  tests-new:
     docker:
       - image: alpine:3.15
     steps:
@@ -13,4 +13,4 @@ workflows:
     jobs:
       - Using-Node:
           requires:
-            - tests
+            - tests-new
