@@ -6,6 +6,11 @@ Users can register, log in to obtain an access token, and manage their own Poké
 
 The application is containerized with Docker, making it easy to set up and run in different environments.
 
+
+### Badges
+
+[![CircleCI](https://dl.circleci.com/status-badge/img/circleci/Ls6QV9Cnom7RgSZSosF5Yf/GLvh4NKbCeRJrZxewywSvr/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/Ls6QV9Cnom7RgSZSosF5Yf/GLvh4NKbCeRJrZxewywSvr/tree/main)
+
 ## Features
 
 - Create User
