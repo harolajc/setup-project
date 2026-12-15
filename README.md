@@ -10,6 +10,7 @@ The application is containerized with Docker, making it easy to set up and run i
 ### Badges
 
 [![CircleCI](https://dl.circleci.com/status-badge/img/circleci/Ls6QV9Cnom7RgSZSosF5Yf/GLvh4NKbCeRJrZxewywSvr/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/Ls6QV9Cnom7RgSZSosF5Yf/GLvh4NKbCeRJrZxewywSvr/tree/main)
+[![Coverage Status](https://coveralls.io/repos/github/harolajc/setup-project/badge.svg?branch=main)](https://coveralls.io/github/harolajc/setup-project?branch=main)
 
 ## Features
 
