@@ -40,3 +40,12 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+
+[tool.coverage.run]
+source = ["app"]
+relative_files = true        # rutas relativas: necesarias para que Coveralls ubique los archivos
+omit = ["app/migrations/*", "alembic/*"]
+
+[tool.coverage.report]
+show_missing = true

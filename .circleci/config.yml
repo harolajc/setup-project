@@ -50,10 +50,15 @@ jobs:
           command: dockerize -wait tcp://127.0.0.1:3306 -timeout 1m
 
       - run:
-          name: Ejecutar tests
+          name: Ejecutar tests con cobertura
           command: |
             mkdir -p test-results
-            uv run pytest -v --junitxml=test-results/junit.xml
+            uv run pytest -v --cov --junitxml=test-results/junit.xml
+
+      - run:
+          name: Subir cobertura a Coveralls
+          command: uv run coveralls
+          when: on_success
 
       - store_test_results:
           path: test-results
